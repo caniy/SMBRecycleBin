@@ -1,0 +1,50 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-verify:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build
+        run: dotnet build SMBRecycleBin.sln -c Release
+
+      # 五套回归各自守一类不变量：
+      #   shadowtest     核心不变量（影子身份、恢复文件名、路径边界）
+      #   v250-verify    对账 / 游标 / 配置迁移 / 恢复协议
+      #   v251-verify    精确性（同名重建、稳态计数）
+      #   v252-verify    FileId 解析 + 排除项三个位置维度
+      #   exclude-verify 排除项边界对照
+      - name: Regression suites
+        shell: pwsh
+        run: |
+          $env:SMBVERIFY_DIR = Join-Path $env:RUNNER_TEMP 'verify'
+          New-Item -ItemType Directory -Force $env:SMBVERIFY_DIR | Out-Null
+
+          $failed = @()
+          foreach ($p in 'shadowtest','v250-verify','v251-verify','v252-verify','exclude-verify') {
+            Write-Host "::group::$p"
+            Push-Location "audit\$p"
+            dotnet run -c Release
+            $code = $LASTEXITCODE
+            Pop-Location
+            Write-Host "::endgroup::"
+            if ($code -ne 0) { $failed += $p }
+          }
+
+          if ($failed.Count -gt 0) {
+            throw "失败的套件: $($failed -join ', ')"
+          }
+          Write-Host "全部套件通过" -ForegroundColor Green
