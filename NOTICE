@@ -1,0 +1,16 @@
+SMBRecycleBin
+Copyright (C) 2026 tang
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.  See the LICENSE file for the full text.
+
+----------------------------------------------------------------------
+Credits
+----------------------------------------------------------------------
+本项目的实现由 DeepSeek-V4.1-Flash 与 Hy4 协作生成。
+需求定义、架构取舍、能力边界划定与多轮实测验收由项目维护者完成。
+
+大模型不是法律主体，不能持有版权，因此两个模型的贡献列在致谢中，
+版权行写的是项目维护者。

@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OutputType>Exe</OutputType>
+    <Version>2.53.0.0</Version>
+    <FileVersion>2.53.0.0</FileVersion>
+    <AssemblyVersion>2.53.0.0</AssemblyVersion>
+    <InformationalVersion>2.53</InformationalVersion>
+    <!-- .NET 8 SDK 默认把 git commit SHA 拼进 AssemblyInformationalVersion（2.53+abc123...）。
+         GUI 标题和服务日志直接读这个值，会带上一长串哈希。关掉它，版本号保持干净的 2.53。 -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Company>SMBRecycleBin</Company>
+    <Product>SMB 共享回收站服务</Product>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)'=='Release'">
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>false</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract Condition="'$(SelfContained)' == 'true'">true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 【v2.50】配置真正读取的位置是 %ProgramData%\SMBRecycleBin\appsettings.json。
+         原来 exe 旁边也会复制一份 appsettings.json, 改它完全无效 —— 又一个
+         "看起来是配置、其实是注释"的陷阱。发布时改名成 .sample 当模板用。 -->
+    <Content Update="appsettings.Development.json">
+      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+    </Content>
+    <Content Update="appsettings.json">
+      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+    </Content>
+    <None Include="appsettings.json" Link="appsettings.sample.json">
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="8.0.1" />
+    <PackageReference Include="Serilog.Extensions.Hosting" Version="8.0.0" />
+    <PackageReference Include="Serilog.Sinks.Async" Version="2.1.0" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
+    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+  </ItemGroup>
+</Project>
+
+

@@ -1,0 +1,54 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+*.DotSettings.user
+
+## NuGet
+*.nupkg
+**/packages/*
+
+## Build output
+publish/
+out/
+output/
+
+## IDE
+.idea/
+*.swp
+*.swo
+*~
+
+## OS
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+## 运行期数据（绝不入库：含真实文件路径与删除记录）
+*.db
+*.db-wal
+*.db-shm
+recycle_index.db
+sync_cursor_*.json
+sync_status.json
+logs/
+*.log
+
+## 本地/敏感配置
+appsettings.Development.json
+appsettings.*.local.json
+*.secret
+*.pfx
+*.key
+
+## 测试
+TestResults/
+*.trx
+*.coverage
+
+## 历史快照与补丁（仓库外保留）
+src_v*_backup/
+patch/
