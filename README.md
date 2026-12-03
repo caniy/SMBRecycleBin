@@ -78,6 +78,7 @@ Design points worth knowing:
 - .NET 8 Desktop Runtime
 - The volume holding the shared folder must be **NTFS**
 - Administrator rights to install the service
+- **UI language: Simplified Chinese only.** Interface strings are hard-coded in Chinese; there is no localization layer yet. Pull requests adding i18n are welcome — under GPL-3.0 your translation would come back upstream.
 
 ### Installation
 
