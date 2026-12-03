@@ -1,0 +1,8 @@
+# 让 git 自动判断文本文件：仓库内统一存 LF，Windows 检出按 core.autocrlf 转 CRLF。
+# 不写死 eol=crlf —— 那会在 autocrlf=true 的机器上产生「行尾差异」的假 diff。
+* text=auto
+
+# 二进制，不做任何转换
+*.png  binary
+*.ico  binary
+*.exe  binary

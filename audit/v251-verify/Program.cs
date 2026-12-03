@@ -22,7 +22,7 @@ static class Program
     static (ShareConfig cfg, ShadowIndexer idx, PeriodicSyncScanner scan, string root, string share, string shadow, string recycle)
         Make(string tag)
     {
-        var root = Path.Combine(Path.GetTempPath(), "v251_" + tag + "_" + Guid.NewGuid().ToString("N")[..8]);
+        var root = Path.Combine(Environment.GetEnvironmentVariable("SMBVERIFY_DIR") ?? Path.GetTempPath(), "v251_" + tag + "_" + Guid.NewGuid().ToString("N")[..8]);
         var share = Path.Combine(root, "Share");
         var shadow = Path.Combine(root, "Shadow");
         var recycle = Path.Combine(root, "Recycle");
@@ -134,3 +134,4 @@ static class Program
         try { Directory.Delete(root, true); } catch { }
     }
 }
+

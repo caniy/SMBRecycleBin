@@ -6,7 +6,7 @@ using SMBRecycleBin.Service.Core;
 using SMBRecycleBin.Service.Models;
 using SMBRecycleBin.Gui;
 
-var baseDir = Path.Combine(Path.GetTempPath(), "smbverify_" + Guid.NewGuid().ToString("N")[..8]);
+var baseDir = Path.Combine(Environment.GetEnvironmentVariable("SMBVERIFY_DIR") ?? Path.GetTempPath(), "smbverify_" + Guid.NewGuid().ToString("N")[..8]);
 var shareRoot = Path.Combine(baseDir, "Share");
 var shadowRoot = Path.Combine(baseDir, "ShadowIndex");
 var recycleRoot = Path.Combine(baseDir, "RecycleBin");
@@ -120,3 +120,4 @@ Console.WriteLine($"结果: {pass} 通过, {fail} 失败");
 Console.WriteLine(new string('=', 78));
 
 try { Directory.Delete(baseDir, true); } catch { }
+

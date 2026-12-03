@@ -21,7 +21,7 @@ static class Program
     static (ShareConfig cfg, ShadowIndexer idx, PeriodicSyncScanner scan, string root, string share, string shadow, string recycle)
         Make(string tag, params string[] excludeDirs)
     {
-        var root = Path.Combine(Path.GetTempPath(), "v252_" + tag + "_" + Guid.NewGuid().ToString("N")[..8]);
+        var root = Path.Combine(Environment.GetEnvironmentVariable("SMBVERIFY_DIR") ?? Path.GetTempPath(), "v252_" + tag + "_" + Guid.NewGuid().ToString("N")[..8]);
         var share = Path.Combine(root, "Share");
         var shadow = Path.Combine(root, "Shadow");
         var recycle = Path.Combine(root, "Recycle");
@@ -64,7 +64,7 @@ static class Program
         Console.WriteLine();
         Console.WriteLine("=== 2. FILE_ID_BOTH_DIR_INFO 解析：与系统 API 逐项一致 ===");
         {
-            var dir = Path.Combine(Path.GetTempPath(), "v252fid_" + Guid.NewGuid().ToString("N")[..8]);
+            var dir = Path.Combine(Environment.GetEnvironmentVariable("SMBVERIFY_DIR") ?? Path.GetTempPath(), "v252fid_" + Guid.NewGuid().ToString("N")[..8]);
             Directory.CreateDirectory(dir);
             var names = new List<string> { "中文文件测试.txt", "报告_2026年12月.docx", new string('L', 180) + ".txt" };
             for (int i = 0; i < 700; i++) names.Add($"批量文件_{i:D4}_名称加长一点.txt");
@@ -136,7 +136,7 @@ static class Program
         Console.WriteLine();
         Console.WriteLine("=== 5. 排除项匹配的三个位置维度（祖先 / 共享根自身 / 共享根之内）===");
         {
-            var root = Path.Combine(Path.GetTempPath(), "v252anc_" + Guid.NewGuid().ToString("N")[..8]);
+            var root = Path.Combine(Environment.GetEnvironmentVariable("SMBVERIFY_DIR") ?? Path.GetTempPath(), "v252anc_" + Guid.NewGuid().ToString("N")[..8]);
             // 祖先目录恰好叫 Temp，共享根在它之下
             var share = Path.Combine(root, "Temp", "Share");
             var shadow = Path.Combine(root, "Shadow");
@@ -215,3 +215,4 @@ static class Program
         }
     }
 }
+

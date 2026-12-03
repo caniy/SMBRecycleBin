@@ -1,4 +1,4 @@
-﻿# SMBRecycleBin
+# SMBRecycleBin
 
 > 为 SMB 共享目录提供文件级回收站 —— 让"通过网上邻居删除的文件"仍然可以恢复。
 
@@ -83,6 +83,7 @@ SMBRecycleBin 用一个 Windows 服务为共享目录中的每个文件建立 **
 # 3. 点击「安装服务」，服务会随系统启动
 ```
 
+> **首次运行会看到 SmartScreen 提示。** 本版本未做代码签名，Windows 会显示「Windows 已保护你的电脑」——点「更多信息」→「仍要运行」即可。签名证书需另外购买，不影响任何功能。
 配置和数据位于 `%ProgramData%\SMBRecycleBin\`：
 
 ```
